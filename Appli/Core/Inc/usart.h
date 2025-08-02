@@ -33,7 +33,6 @@ extern "C" {
 /* USER CODE END Includes */
 
 extern UART_HandleTypeDef huart1;
-extern DMA_HandleTypeDef handle_GPDMA1_Channel0;
 
 /* USER CODE BEGIN Private defines */
 

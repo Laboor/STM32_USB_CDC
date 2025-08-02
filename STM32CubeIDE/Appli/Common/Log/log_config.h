@@ -15,5 +15,7 @@
 #define CONFIG_DBG_LEVEL   						2			// 日志等级
 //#define CONFIG_PRINTF_COLOR_ENABLE				// 是否启用颜色打印
 
+#define LOG_NONCACHEABLE
+
 
 #endif /* LOG_LOG_CONFIG_H_ */

@@ -45,7 +45,6 @@ _Min_Stack_Size = 0x800; /* required amount of stack */
 MEMORY
 {
   RAM    (xrw)    : ORIGIN = 0x34000400,   LENGTH = 2047K
-  RAM_nocache    (xrw)    : ORIGIN = 0x34200000,   LENGTH = 64K
   EXTRAM (rw)     : ORIGIN = 0x90000000,   LENGTH = 32M
 }
 
@@ -148,13 +147,13 @@ SECTIONS
     _edata = .;        /* define a global symbol at data end */
 
   } >RAM
-
+  
   .noncacheable :
   {
-    . = ALIGN(8);
+    . = ALIGN(32);
     __snoncacheable = .;/* create symbol for start of section */
     KEEP(*(.noncacheable))
-    . = ALIGN(8);
+    . = ALIGN(32);
     __enoncacheable = .;  /* create symbol for end of section */
   } > RAM
 
@@ -199,14 +198,6 @@ SECTIONS
     *(.EXTRAM)
     . = ALIGN(8);
   } >EXTRAM
-  
-  /* Nocache RAM */
-		._nocache_ram (NOLOAD) :
-		{
-		. = ALIGN(32);
-		*(.noncacheable)
-		. = ALIGN(32);
-		} >RAM_nocache
 
   /* Remove information from the compiler libraries */
   /DISCARD/ :
