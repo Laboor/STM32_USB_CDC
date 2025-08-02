@@ -205,6 +205,7 @@ SECTIONS
 		{
 		. = ALIGN(32);
 		*(.noncacheable)
+		. = ALIGN(32);
 		} >RAM_nocache
 
   /* Remove information from the compiler libraries */
