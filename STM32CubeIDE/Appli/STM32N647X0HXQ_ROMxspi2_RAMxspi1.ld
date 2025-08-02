@@ -45,6 +45,7 @@ MEMORY
 {
   ROM    (xrw)    : ORIGIN = 0x70100400,   LENGTH = 31743K
   RAM    (xrw)    : ORIGIN = 0x34000000,   LENGTH = 2048K
+  RAM_nocache    (xrw)    : ORIGIN = 0x34200000,   LENGTH = 64K
   EXTRAM (rw)     : ORIGIN = 0x90000000,   LENGTH = 32M  
 }
 
@@ -198,6 +199,13 @@ SECTIONS
     *(.EXTRAM)
     . = ALIGN(8);
   } >EXTRAM
+  
+  /* Nocache RAM */
+		._nocache_ram (NOLOAD) :
+		{
+		. = ALIGN(32);
+		*(.noncacheable)
+		} >RAM_nocache
 
   /* Remove information from the compiler libraries */
   /DISCARD/ :
