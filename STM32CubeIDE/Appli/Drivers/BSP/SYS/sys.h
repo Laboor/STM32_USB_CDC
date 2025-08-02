@@ -32,7 +32,7 @@ uint32_t dwt_get_cycles(void);
 uint32_t cycles_to_us(uint32_t cycles);
 
 /* 测量执行时间宏 */
-#define MEASURE_EX_TIME_US(code_block, elapsed_us)           \
+#define GET_EXEC_TIME_US(code_block, elapsed_us)           \
     do {                                              \
         DWT_Init();                                   \
         uint32_t _start = dwt_get_cycles();           \

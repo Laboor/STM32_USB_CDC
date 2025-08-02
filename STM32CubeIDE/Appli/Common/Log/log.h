@@ -42,10 +42,14 @@
 
 #ifdef CONFIG_PRINTF_COLOR_ENABLE
 #define dbg_log_line(lvl, color_n, fmt, ...) \
-    CONFIG_PRINTF("\033[" #color_n "m[" lvl DBG_SEPARATOR DBG_TAG "] " fmt "\033[0m", ##__VA_ARGS__)
+		do { \
+				CONFIG_PRINTF("\033[" #color_n "m[" lvl DBG_SEPARATOR DBG_TAG "] " fmt "\033[0m", ##__VA_ARGS__); \
+		} while (0)
 #else
 #define dbg_log_line(lvl, color_n, fmt, ...) \
-    CONFIG_PRINTF("[" lvl DBG_SEPARATOR DBG_TAG "] " fmt, ##__VA_ARGS__)
+		do { \
+				CONFIG_PRINTF("[" lvl DBG_SEPARATOR DBG_TAG "] " fmt, ##__VA_ARGS__); \
+		} while (0)
 #endif
 
 #if (CONFIG_DBG_LEVEL >= DBG_LOG)

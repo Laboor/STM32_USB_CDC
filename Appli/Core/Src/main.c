@@ -124,7 +124,7 @@ int main(void)
     /* USER CODE BEGIN 3 */
 		uint32_t time_us;
 
-		MEASURE_EX_TIME_US(LOG_INFO("测试 %lu\n", 1111111), time_us);
+		GET_EXEC_TIME_US(LOG_INFO("测试 %lu\n", 1111111), time_us);
 		LOG_INFO("耗时: %luus\n", time_us);
 
 		HAL_GPIO_TogglePin(GPIOG, GPIO_PIN_10);
