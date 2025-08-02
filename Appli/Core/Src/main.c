@@ -23,13 +23,12 @@
 #include "xspi.h"
 #include "xspim.h"
 #include "gpio.h"
-#include "Log/log.h"
-#include "Log/log_uart.h"
-
-#include <string.h>
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
+#include "Log/log.h"
+#include "Log/log_uart.h"
+#include <string.h>
 #include "SYS/sys.h"
 #ifdef DEBUG
 #include "HyperRAM/hyperram.h"
@@ -125,8 +124,8 @@ int main(void)
     /* USER CODE BEGIN 3 */
 		uint32_t time_us;
 
-		MEASURE_EX_TIME_US(log_uart("测试 %lu\n", 1111111), time_us);
-		log_uart("耗时: %luus\n", time_us);
+		MEASURE_EX_TIME_US(LOG_INFO("测试 %lu\n", 1111111), time_us);
+		LOG_INFO("耗时: %luus\n", time_us);
 
 		HAL_GPIO_TogglePin(GPIOG, GPIO_PIN_10);
 		HAL_Delay(500);

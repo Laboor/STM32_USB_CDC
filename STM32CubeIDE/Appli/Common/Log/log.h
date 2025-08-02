@@ -20,6 +20,10 @@
 #define DBG_INFO    2
 #define DBG_LOG     3
 
+#ifndef DBG_SEPARATOR
+#define DBG_SEPARATOR ""
+#endif
+
 #ifndef DBG_TAG
 #define DBG_TAG ""
 #endif
@@ -36,25 +40,13 @@
  * WHITE    37
  */
 
-#ifdef  CONFIG_PRINTF_COLOR_ENABLE
-#define _DBG_COLOR(n) CONFIG_PRINTF("\033[" #n "m")
-#define _DBG_LOG_HDR(lvl_name, color_n) \
-    CONFIG_PRINTF("\033[" #color_n "m[" lvl_name "/" DBG_TAG "] ")
-#define _DBG_LOG_X_END \
-    CONFIG_PRINTF("\033[0m")
-#else
-#define _DBG_COLOR(n)
-#define _DBG_LOG_HDR(lvl_name, color_n) \
-    CONFIG_PRINTF("[" lvl_name "::" DBG_TAG "] ")
-#define _DBG_LOG_X_END
-#endif
-
+#ifdef CONFIG_PRINTF_COLOR_ENABLE
 #define dbg_log_line(lvl, color_n, fmt, ...) \
-    do {                                         \
-        _DBG_LOG_HDR(lvl, color_n);          \
-        CONFIG_PRINTF(fmt, ##__VA_ARGS__);              \
-        _DBG_LOG_X_END;                      \
-    } while (0)
+    CONFIG_PRINTF("\033[" #color_n "m[" lvl DBG_SEPARATOR DBG_TAG "] " fmt "\033[0m", ##__VA_ARGS__)
+#else
+#define dbg_log_line(lvl, color_n, fmt, ...) \
+    CONFIG_PRINTF("[" lvl DBG_SEPARATOR DBG_TAG "] " fmt, ##__VA_ARGS__)
+#endif
 
 #if (CONFIG_DBG_LEVEL >= DBG_LOG)
 #define LOG_DBG(fmt, ...) dbg_log_line("DEBUG", 0, fmt, ##__VA_ARGS__)
