@@ -28,6 +28,8 @@
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 #include "ux_api.h"
+#include "app_usbx_device.h"
+#include "ux_device_cdc_acm.h"
 #include "log.h"
 #include "log_uart.h"
 #include <string.h>
@@ -72,125 +74,132 @@ static void MPU_Config(void);
 /* USER CODE END 0 */
 
 /**
-  * @brief  The application entry point.
-  * @retval int
-  */
-int main(void)
-{
+ * @brief  The application entry point.
+ * @retval int
+ */
+int main(void) {
 
-  /* USER CODE BEGIN 1 */
+	/* USER CODE BEGIN 1 */
 
-  /* USER CODE END 1 */
+	/* USER CODE END 1 */
 
-  /* MPU Configuration--------------------------------------------------------*/
-  MPU_Config();
+	/* MPU Configuration--------------------------------------------------------*/
+	MPU_Config();
 
-  /* Enable the CPU Cache */
+	/* Enable the CPU Cache */
 
-  /* Enable I-Cache---------------------------------------------------------*/
-  SCB_EnableICache();
+	/* Enable I-Cache---------------------------------------------------------*/
+	SCB_EnableICache();
 
-  /* Enable D-Cache---------------------------------------------------------*/
-  SCB_EnableDCache();
+	/* Enable D-Cache---------------------------------------------------------*/
+	SCB_EnableDCache();
 
-  /* MCU Configuration--------------------------------------------------------*/
-  HAL_Init();
+	/* MCU Configuration--------------------------------------------------------*/
+	HAL_Init();
 
-  /* USER CODE BEGIN Init */
+	/* USER CODE BEGIN Init */
 
-  /* USER CODE END Init */
+	/* USER CODE END Init */
 
-  /* USER CODE BEGIN SysInit */
+	/* USER CODE BEGIN SysInit */
 #ifdef DEBUG
 	MX_XSPI1_Init();
 	HyperRAM_Init(&HyperRAMObject, &hxspi1);
 	HyperRAM_EnableMemoryMappedMode(&HyperRAMObject);
 #endif
 
-  /* USER CODE END SysInit */
+	/* USER CODE END SysInit */
 
-  /* Initialize all configured peripherals */
-  MX_GPIO_Init();
-  MX_GPDMA1_Init();
-  MX_USART1_UART_Init();
-  SystemIsolation_Config();
-  /* USER CODE BEGIN 2 */
+	/* Initialize all configured peripherals */
+	MX_GPIO_Init();
+	MX_GPDMA1_Init();
+	MX_USART1_UART_Init();
+	SystemIsolation_Config();
+	/* USER CODE BEGIN 2 */
 
-  /* USER CODE END 2 */
-
-  /* Infinite loop */
-  /* USER CODE BEGIN WHILE */
-	while (1) {
-    /* USER CODE END WHILE */
-
-    /* USER CODE BEGIN 3 */
-		uint32_t time_us;
-
-		GET_EXEC_TIME_US(LOG_INFO("测试 %lu\n", 1111111), time_us);
-		LOG_INFO("耗时: %luus\n", time_us);
-
-		HAL_GPIO_TogglePin(GPIOG, GPIO_PIN_10);
-		HAL_Delay(500);
+	if (app_usbx_device_init() != 0) {
+		while (1) {
+			LOG_INFO("USB Device Init Failed!");
+			HAL_GPIO_TogglePin(GPIOG, GPIO_PIN_10);
+			HAL_Delay(500);
+		}
 	}
-  /* USER CODE END 3 */
+
+	/* USER CODE END 2 */
+
+	/* Infinite loop */
+	/* USER CODE BEGIN WHILE */
+	while (1) {
+		/* USER CODE END WHILE */
+
+		/* USER CODE BEGIN 3 */
+//    if (g_ux_device_cdc_acm_rx_len != 0)
+//    {
+//      ux_device_cdc_acm_transmit(g_ux_device_cdc_acm_rx_buffer, g_ux_device_cdc_acm_rx_len);
+//      g_ux_device_cdc_acm_rx_buffer = NULL;
+//      g_ux_device_cdc_acm_rx_len = 0;
+//    }
+
+//		HAL_GPIO_TogglePin(GPIOE, GPIO_PIN_10);
+//		HAL_Delay(500);
+	}
+	/* USER CODE END 3 */
 }
 
 /* USER CODE BEGIN 4 */
 
 /* USER CODE END 4 */
 
- /* MPU Configuration */
+/* MPU Configuration */
 
-void MPU_Config(void)
-{
-  MPU_Region_InitTypeDef MPU_InitStruct = {0};
-  MPU_Attributes_InitTypeDef MPU_AttributesInit = {0};
-  uint32_t primask_bit = __get_PRIMASK();
-  __disable_irq();
+void MPU_Config(void) {
+	MPU_Region_InitTypeDef MPU_InitStruct = { 0 };
+	MPU_Attributes_InitTypeDef MPU_AttributesInit = { 0 };
+	uint32_t primask_bit = __get_PRIMASK();
+	__disable_irq();
 
-  /* Disables the MPU */
-  HAL_MPU_Disable();
+	/* Disables the MPU */
+	HAL_MPU_Disable();
 
-  /** Initializes and configures the Region 0 and the memory to be protected
-  */
-  MPU_InitStruct.Enable = MPU_REGION_ENABLE;
-  MPU_InitStruct.Number = MPU_REGION_NUMBER0;
-  MPU_InitStruct.BaseAddress = (uint32_t)&__snoncacheable;
-  MPU_InitStruct.LimitAddress = (uint32_t)&__enoncacheable;
-  MPU_InitStruct.AttributesIndex = MPU_ATTRIBUTES_NUMBER0;
-  MPU_InitStruct.AccessPermission = MPU_REGION_ALL_RW;
-  MPU_InitStruct.DisableExec = MPU_INSTRUCTION_ACCESS_DISABLE;
-  MPU_InitStruct.DisablePrivExec = MPU_PRIV_INSTRUCTION_ACCESS_DISABLE;
-  MPU_InitStruct.IsShareable = MPU_ACCESS_NOT_SHAREABLE;
+	/** Initializes and configures the Region 0 and the memory to be protected
+	 */
+	MPU_InitStruct.Enable = MPU_REGION_ENABLE;
+	MPU_InitStruct.Number = MPU_REGION_NUMBER0;
+	MPU_InitStruct.BaseAddress = (uint32_t) &__snoncacheable;
+	MPU_InitStruct.LimitAddress = (uint32_t) &__enoncacheable;
+	MPU_InitStruct.AttributesIndex = MPU_ATTRIBUTES_NUMBER0;
+	MPU_InitStruct.AccessPermission = MPU_REGION_ALL_RW;
+	MPU_InitStruct.DisableExec = MPU_INSTRUCTION_ACCESS_DISABLE;
+	MPU_InitStruct.DisablePrivExec = MPU_PRIV_INSTRUCTION_ACCESS_DISABLE;
+	MPU_InitStruct.IsShareable = MPU_ACCESS_NOT_SHAREABLE;
 
-  HAL_MPU_ConfigRegion(&MPU_InitStruct);
+	HAL_MPU_ConfigRegion(&MPU_InitStruct);
 
-  /** Initializes and configures the Attribute 0 and the memory to be protected
-  */
-  MPU_AttributesInit.Number = MPU_ATTRIBUTES_NUMBER0;
-  MPU_AttributesInit.Attributes = INNER_OUTER(MPU_NOT_CACHEABLE);
+	/** Initializes and configures the Attribute 0 and the memory to be protected
+	 */
+	MPU_AttributesInit.Number = MPU_ATTRIBUTES_NUMBER0;
+	MPU_AttributesInit.Attributes = INNER_OUTER(MPU_NOT_CACHEABLE);
 
-  HAL_MPU_ConfigMemoryAttributes(&MPU_AttributesInit);
-  /* Enables the MPU */
-  HAL_MPU_Enable(MPU_PRIVILEGED_DEFAULT);
+	HAL_MPU_ConfigMemoryAttributes(&MPU_AttributesInit);
+	/* Enables the MPU */
+	HAL_MPU_Enable(MPU_PRIVILEGED_DEFAULT);
 
-  /* Exit critical section to lock the system and avoid any issue around MPU mechanism */
-  __set_PRIMASK(primask_bit);
+	/* Exit critical section to lock the system and avoid any issue around MPU mechanism */
+	__set_PRIMASK(primask_bit);
 
 }
 
 /**
-  * @brief  This function is executed in case of error occurrence.
-  * @retval None
-  */
-void Error_Handler(void)
-{
-  /* USER CODE BEGIN Error_Handler_Debug */
+ * @brief  This function is executed in case of error occurrence.
+ * @retval None
+ */
+void Error_Handler(void) {
+	/* USER CODE BEGIN Error_Handler_Debug */
 	/* User can add his own implementation to report the HAL error return state */
 	__disable_irq();
 	while (1) {
 	}
-  /* USER CODE END Error_Handler_Debug */
+	/* USER CODE END Error_Handler_Debug */
 }
 #ifdef USE_FULL_ASSERT
 /**

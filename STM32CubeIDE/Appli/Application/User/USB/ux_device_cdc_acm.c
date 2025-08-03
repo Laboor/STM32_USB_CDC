@@ -44,7 +44,7 @@ VOID ux_device_cdc_acm_instance_activate(VOID *cdc_acm)
     parameter.ux_device_class_cdc_acm_parameter_read_callback = ux_device_cdc_acm_parameter_read_callback;
     ux_device_class_cdc_acm_ioctl(g_cdc_acm, UX_SLAVE_CLASS_CDC_ACM_IOCTL_TRANSMISSION_START, (VOID *)&parameter);
 
-    ux_device_class_cdc_acm_read_run(g_cdc_acm, (UCHAR *)&g_ux_device_cdc_acm_read_buffer, USBX_DEVICE_CDC_ACM_READ_BUFFER_SIZE, (ULONG *)&g_ux_device_cdc_acm_read_actual_length);
+//    ux_device_class_cdc_acm_read_run(g_cdc_acm, (UCHAR *)&g_ux_device_cdc_acm_read_buffer, USBX_DEVICE_CDC_ACM_READ_BUFFER_SIZE, (ULONG *)&g_ux_device_cdc_acm_read_actual_length);
 }
 
 VOID ux_device_cdc_acm_instance_deactivate(VOID *cdc_acm)
@@ -84,12 +84,12 @@ void ux_device_cdc_acm_transmit(uint8_t *data, uint32_t len)
 
 void ux_device_cdc_acm_printf(char *fmt, ...)
 {
-    va_list ap;
-
-    va_start(ap, fmt);
-    vsprintf((char *)g_ux_device_cdc_acm_write_buffer, fmt, ap);
-    va_end(ap);
-    ux_device_cdc_acm_transmit(g_ux_device_cdc_acm_write_buffer, strlen((const char *)g_ux_device_cdc_acm_write_buffer));
+//    va_list ap;
+//
+//    va_start(ap, fmt);
+//    vsprintf((char *)g_ux_device_cdc_acm_write_buffer, fmt, ap);
+//    va_end(ap);
+//    ux_device_cdc_acm_transmit(g_ux_device_cdc_acm_write_buffer, strlen((const char *)g_ux_device_cdc_acm_write_buffer));
 }
 
 static UINT ux_device_cdc_acm_parameter_write_callback(struct UX_SLAVE_CLASS_CDC_ACM_STRUCT *cdc_acm, UINT status, ULONG length)
@@ -111,7 +111,7 @@ static UINT ux_device_cdc_acm_parameter_read_callback(struct UX_SLAVE_CLASS_CDC_
     g_ux_device_cdc_acm_rx_buffer = (uint8_t *)data_pointer;
     g_ux_device_cdc_acm_rx_len = length;
 
-    ux_device_class_cdc_acm_read_run(g_cdc_acm, (UCHAR *)&g_ux_device_cdc_acm_read_buffer, USBX_DEVICE_CDC_ACM_READ_BUFFER_SIZE, (ULONG *)&g_ux_device_cdc_acm_read_actual_length);
+//    ux_device_class_cdc_acm_read_run(g_cdc_acm, (UCHAR *)&g_ux_device_cdc_acm_read_buffer, USBX_DEVICE_CDC_ACM_READ_BUFFER_SIZE, (ULONG *)&g_ux_device_cdc_acm_read_actual_length);
 
     return UX_SUCCESS;
 }
