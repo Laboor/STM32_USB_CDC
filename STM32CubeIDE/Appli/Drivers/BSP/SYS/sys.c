@@ -23,72 +23,59 @@
 extern DMA_HandleTypeDef handle_GPDMA1_Channel0;
 
 /**
- * @brief RIF Initialization Function
- * @param None
- * @retval None
- */
-void SystemIsolation_Config(void) {
+  * @brief RIF Initialization Function
+  * @param None
+  * @retval None
+  */
+void SystemIsolation_Config(void)
+{
 
-	/* USER CODE BEGIN RIF_Init 0 */
+/* USER CODE BEGIN RIF_Init 0 */
 
-	/* USER CODE END RIF_Init 0 */
+/* USER CODE END RIF_Init 0 */
 
-	/* set all required IPs as secure privileged */
-	__HAL_RCC_RIFSC_CLK_ENABLE();
+  /* set all required IPs as secure privileged */
+  __HAL_RCC_RIFSC_CLK_ENABLE();
 
-	/* RIF-Aware IPs Config */
+  /*RISUP configuration*/
+  HAL_RIF_RISC_SetSlaveSecureAttributes(RIF_RISC_PERIPH_INDEX_OTG1HS , RIF_ATTRIBUTE_SEC | RIF_ATTRIBUTE_PRIV);
 
-	/* set up PWR configuration */
-	HAL_PWR_ConfigAttributes(PWR_ITEM_0, PWR_SEC_NPRIV);
+  /* RIF-Aware IPs Config */
 
-	/* set up GPDMA configuration */
-	/* set GPDMA1 channel 0 used by USART1 */
-	if (HAL_DMA_ConfigChannelAttributes(&handle_GPDMA1_Channel0,
-			DMA_CHANNEL_SEC | DMA_CHANNEL_PRIV | DMA_CHANNEL_SRC_SEC
-					| DMA_CHANNEL_DEST_SEC) != HAL_OK) {
-		Error_Handler();
-	}
+  /* set up PWR configuration */
+  HAL_PWR_ConfigAttributes(PWR_ITEM_0,PWR_SEC_NPRIV);
 
-	/* set up GPIO configuration */
-	HAL_GPIO_ConfigPinAttributes(GPIOE, GPIO_PIN_5,
-			GPIO_PIN_SEC | GPIO_PIN_NPRIV);
-	HAL_GPIO_ConfigPinAttributes(GPIOE, GPIO_PIN_6,
-			GPIO_PIN_SEC | GPIO_PIN_NPRIV);
-	HAL_GPIO_ConfigPinAttributes(GPIOE, GPIO_PIN_10,
-			GPIO_PIN_SEC | GPIO_PIN_NPRIV);
-	HAL_GPIO_ConfigPinAttributes(GPIOG, GPIO_PIN_10,
-			GPIO_PIN_SEC | GPIO_PIN_NPRIV);
-	HAL_GPIO_ConfigPinAttributes(GPIOO, GPIO_PIN_0,
-			GPIO_PIN_SEC | GPIO_PIN_NPRIV);
-	HAL_GPIO_ConfigPinAttributes(GPIOO, GPIO_PIN_2,
-			GPIO_PIN_SEC | GPIO_PIN_NPRIV);
-	HAL_GPIO_ConfigPinAttributes(GPIOO, GPIO_PIN_4,
-			GPIO_PIN_SEC | GPIO_PIN_NPRIV);
-	HAL_GPIO_ConfigPinAttributes(GPIOO, GPIO_PIN_5,
-			GPIO_PIN_SEC | GPIO_PIN_NPRIV);
-	HAL_GPIO_ConfigPinAttributes(GPIOP, GPIO_PIN_0,
-			GPIO_PIN_SEC | GPIO_PIN_NPRIV);
-	HAL_GPIO_ConfigPinAttributes(GPIOP, GPIO_PIN_1,
-			GPIO_PIN_SEC | GPIO_PIN_NPRIV);
-	HAL_GPIO_ConfigPinAttributes(GPIOP, GPIO_PIN_2,
-			GPIO_PIN_SEC | GPIO_PIN_NPRIV);
-	HAL_GPIO_ConfigPinAttributes(GPIOP, GPIO_PIN_3,
-			GPIO_PIN_SEC | GPIO_PIN_NPRIV);
-	HAL_GPIO_ConfigPinAttributes(GPIOP, GPIO_PIN_4,
-			GPIO_PIN_SEC | GPIO_PIN_NPRIV);
-	HAL_GPIO_ConfigPinAttributes(GPIOP, GPIO_PIN_5,
-			GPIO_PIN_SEC | GPIO_PIN_NPRIV);
-	HAL_GPIO_ConfigPinAttributes(GPIOP, GPIO_PIN_6,
-			GPIO_PIN_SEC | GPIO_PIN_NPRIV);
-	HAL_GPIO_ConfigPinAttributes(GPIOP, GPIO_PIN_7,
-			GPIO_PIN_SEC | GPIO_PIN_NPRIV);
+  /* set up GPDMA configuration */
+  /* set GPDMA1 channel 0 used by USART1 */
+  if (HAL_DMA_ConfigChannelAttributes(&handle_GPDMA1_Channel0,DMA_CHANNEL_SEC|DMA_CHANNEL_PRIV|DMA_CHANNEL_SRC_SEC|DMA_CHANNEL_DEST_SEC)!= HAL_OK )
+  {
+    Error_Handler();
+  }
 
-	/* USER CODE BEGIN RIF_Init 1 */
+  /* set up GPIO configuration */
+  HAL_GPIO_ConfigPinAttributes(GPIOE,GPIO_PIN_5,GPIO_PIN_SEC|GPIO_PIN_NPRIV);
+  HAL_GPIO_ConfigPinAttributes(GPIOE,GPIO_PIN_6,GPIO_PIN_SEC|GPIO_PIN_NPRIV);
+  HAL_GPIO_ConfigPinAttributes(GPIOE,GPIO_PIN_10,GPIO_PIN_SEC|GPIO_PIN_NPRIV);
+  HAL_GPIO_ConfigPinAttributes(GPIOG,GPIO_PIN_10,GPIO_PIN_SEC|GPIO_PIN_NPRIV);
+  HAL_GPIO_ConfigPinAttributes(GPIOO,GPIO_PIN_0,GPIO_PIN_SEC|GPIO_PIN_NPRIV);
+  HAL_GPIO_ConfigPinAttributes(GPIOO,GPIO_PIN_2,GPIO_PIN_SEC|GPIO_PIN_NPRIV);
+  HAL_GPIO_ConfigPinAttributes(GPIOO,GPIO_PIN_4,GPIO_PIN_SEC|GPIO_PIN_NPRIV);
+  HAL_GPIO_ConfigPinAttributes(GPIOO,GPIO_PIN_5,GPIO_PIN_SEC|GPIO_PIN_NPRIV);
+  HAL_GPIO_ConfigPinAttributes(GPIOP,GPIO_PIN_0,GPIO_PIN_SEC|GPIO_PIN_NPRIV);
+  HAL_GPIO_ConfigPinAttributes(GPIOP,GPIO_PIN_1,GPIO_PIN_SEC|GPIO_PIN_NPRIV);
+  HAL_GPIO_ConfigPinAttributes(GPIOP,GPIO_PIN_2,GPIO_PIN_SEC|GPIO_PIN_NPRIV);
+  HAL_GPIO_ConfigPinAttributes(GPIOP,GPIO_PIN_3,GPIO_PIN_SEC|GPIO_PIN_NPRIV);
+  HAL_GPIO_ConfigPinAttributes(GPIOP,GPIO_PIN_4,GPIO_PIN_SEC|GPIO_PIN_NPRIV);
+  HAL_GPIO_ConfigPinAttributes(GPIOP,GPIO_PIN_5,GPIO_PIN_SEC|GPIO_PIN_NPRIV);
+  HAL_GPIO_ConfigPinAttributes(GPIOP,GPIO_PIN_6,GPIO_PIN_SEC|GPIO_PIN_NPRIV);
+  HAL_GPIO_ConfigPinAttributes(GPIOP,GPIO_PIN_7,GPIO_PIN_SEC|GPIO_PIN_NPRIV);
 
-	/* USER CODE END RIF_Init 1 */
-	/* USER CODE BEGIN RIF_Init 2 */
+/* USER CODE BEGIN RIF_Init 1 */
 
-	/* USER CODE END RIF_Init 2 */
+/* USER CODE END RIF_Init 1 */
+/* USER CODE BEGIN RIF_Init 2 */
+
+/* USER CODE END RIF_Init 2 */
 
 }
 

@@ -71,6 +71,16 @@
 			<locationURI>PARENT-4-PROJECT_LOC/STM32Cube_FW_N6_V1.2.0/Drivers/STM32N6xx_HAL_Driver/Src/stm32n6xx_hal_gpio.c</locationURI>
 		</link>
 		<link>
+			<name>Drivers/STM32N6xx_HAL_Driver/stm32n6xx_hal_pcd.c</name>
+			<type>1</type>
+			<locationURI>PARENT-4-PROJECT_LOC/STM32Cube_FW_N6_V1.2.0/Drivers/STM32N6xx_HAL_Driver/Src/stm32n6xx_hal_pcd.c</locationURI>
+		</link>
+		<link>
+			<name>Drivers/STM32N6xx_HAL_Driver/stm32n6xx_hal_pcd_ex.c</name>
+			<type>1</type>
+			<locationURI>PARENT-4-PROJECT_LOC/STM32Cube_FW_N6_V1.2.0/Drivers/STM32N6xx_HAL_Driver/Src/stm32n6xx_hal_pcd_ex.c</locationURI>
+		</link>
+		<link>
 			<name>Drivers/STM32N6xx_HAL_Driver/stm32n6xx_hal_pwr.c</name>
 			<type>1</type>
 			<locationURI>PARENT-4-PROJECT_LOC/STM32Cube_FW_N6_V1.2.0/Drivers/STM32N6xx_HAL_Driver/Src/stm32n6xx_hal_pwr.c</locationURI>
@@ -121,6 +131,11 @@
 			<locationURI>PARENT-4-PROJECT_LOC/STM32Cube_FW_N6_V1.2.0/Drivers/STM32N6xx_HAL_Driver/Src/stm32n6xx_hal_xspi.c</locationURI>
 		</link>
 		<link>
+			<name>Drivers/STM32N6xx_HAL_Driver/stm32n6xx_ll_usb.c</name>
+			<type>1</type>
+			<locationURI>PARENT-4-PROJECT_LOC/STM32Cube_FW_N6_V1.2.0/Drivers/STM32N6xx_HAL_Driver/Src/stm32n6xx_ll_usb.c</locationURI>
+		</link>
+		<link>
 			<name>Application/User/Core/gpdma.c</name>
 			<type>1</type>
 			<locationURI>PARENT-2-PROJECT_LOC/Appli/Core/Src/gpdma.c</locationURI>
@@ -154,6 +169,11 @@
 			<name>Application/User/Core/usart.c</name>
 			<type>1</type>
 			<locationURI>PARENT-2-PROJECT_LOC/Appli/Core/Src/usart.c</locationURI>
+		</link>
+		<link>
+			<name>Application/User/Core/usb_otg.c</name>
+			<type>1</type>
+			<locationURI>PARENT-2-PROJECT_LOC/Appli/Core/Src/usb_otg.c</locationURI>
 		</link>
 		<link>
 			<name>Application/User/Core/xspi.c</name>

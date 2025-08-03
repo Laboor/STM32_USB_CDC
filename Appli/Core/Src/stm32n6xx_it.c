@@ -57,6 +57,7 @@
 /* External variables --------------------------------------------------------*/
 extern DMA_HandleTypeDef handle_GPDMA1_Channel0;
 extern UART_HandleTypeDef huart1;
+extern PCD_HandleTypeDef hpcd_USB_OTG_HS1;
 /* USER CODE BEGIN EV */
 
 /* USER CODE END EV */
@@ -240,6 +241,20 @@ void USART1_IRQHandler(void)
   /* USER CODE BEGIN USART1_IRQn 1 */
 
   /* USER CODE END USART1_IRQn 1 */
+}
+
+/**
+  * @brief This function handles USB1 OTG HS interrupt.
+  */
+void USB1_OTG_HS_IRQHandler(void)
+{
+  /* USER CODE BEGIN USB1_OTG_HS_IRQn 0 */
+
+  /* USER CODE END USB1_OTG_HS_IRQn 0 */
+  HAL_PCD_IRQHandler(&hpcd_USB_OTG_HS1);
+  /* USER CODE BEGIN USB1_OTG_HS_IRQn 1 */
+
+  /* USER CODE END USB1_OTG_HS_IRQn 1 */
 }
 
 /* USER CODE BEGIN 1 */

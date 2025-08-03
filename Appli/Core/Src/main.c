@@ -20,12 +20,14 @@
 #include "main.h"
 #include "gpdma.h"
 #include "usart.h"
+#include "usb_otg.h"
 #include "xspi.h"
 #include "xspim.h"
 #include "gpio.h"
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
+#include "ux_api.h"
 #include "Log/log.h"
 #include "Log/log_uart.h"
 #include <string.h>
@@ -158,6 +160,7 @@ void MPU_Config(void)
   MPU_InitStruct.AttributesIndex = MPU_ATTRIBUTES_NUMBER0;
   MPU_InitStruct.AccessPermission = MPU_REGION_ALL_RW;
   MPU_InitStruct.DisableExec = MPU_INSTRUCTION_ACCESS_DISABLE;
+  MPU_InitStruct.DisablePrivExec = MPU_PRIV_INSTRUCTION_ACCESS_DISABLE;
   MPU_InitStruct.IsShareable = MPU_ACCESS_NOT_SHAREABLE;
 
   HAL_MPU_ConfigRegion(&MPU_InitStruct);
