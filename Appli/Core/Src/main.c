@@ -28,8 +28,8 @@
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 #include "ux_api.h"
-#include "Log/log.h"
-#include "Log/log_uart.h"
+#include "log.h"
+#include "log_uart.h"
 #include <string.h>
 #include "SYS/sys.h"
 #ifdef DEBUG
