@@ -166,6 +166,11 @@
 			<locationURI>PARENT-2-PROJECT_LOC/Appli/Core/Src/stm32n6xx_it.c</locationURI>
 		</link>
 		<link>
+			<name>Application/User/Core/tim.c</name>
+			<type>1</type>
+			<locationURI>PARENT-2-PROJECT_LOC/Appli/Core/Src/tim.c</locationURI>
+		</link>
+		<link>
 			<name>Application/User/Core/usart.c</name>
 			<type>1</type>
 			<locationURI>PARENT-2-PROJECT_LOC/Appli/Core/Src/usart.c</locationURI>

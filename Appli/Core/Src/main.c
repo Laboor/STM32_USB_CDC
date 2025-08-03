@@ -19,6 +19,7 @@
 /* Includes ------------------------------------------------------------------*/
 #include "main.h"
 #include "gpdma.h"
+#include "tim.h"
 #include "usart.h"
 #include "usb_otg.h"
 #include "xspi.h"
@@ -114,6 +115,7 @@ int main(void) {
 	MX_GPIO_Init();
 	MX_GPDMA1_Init();
 	MX_USART1_UART_Init();
+	MX_TIM6_Init();
 	SystemIsolation_Config();
 	/* USER CODE BEGIN 2 */
 
@@ -125,6 +127,8 @@ int main(void) {
 		}
 	}
 
+	HAL_TIM_Base_Start_IT(&htim6); // 开启计数
+
 	/* USER CODE END 2 */
 
 	/* Infinite loop */
@@ -133,17 +137,33 @@ int main(void) {
 		/* USER CODE END WHILE */
 
 		/* USER CODE BEGIN 3 */
-//    if (g_ux_device_cdc_acm_rx_len != 0)
-//    {
-//      ux_device_cdc_acm_transmit(g_ux_device_cdc_acm_rx_buffer, g_ux_device_cdc_acm_rx_len);
-//      g_ux_device_cdc_acm_rx_buffer = NULL;
-//      g_ux_device_cdc_acm_rx_len = 0;
-//    }
+
+		if (g_ux_device_cdc_acm_rx_len != 0) {
+			ux_device_cdc_acm_transmit(g_ux_device_cdc_acm_rx_buffer, g_ux_device_cdc_acm_rx_len);
+			g_ux_device_cdc_acm_rx_buffer = NULL;
+			g_ux_device_cdc_acm_rx_len = 0;
+		}
 
 //		HAL_GPIO_TogglePin(GPIOE, GPIO_PIN_10);
 //		HAL_Delay(500);
 	}
 	/* USER CODE END 3 */
+}
+
+/**
+ * @brief Peripherals Common Clock Configuration
+ * @retval None
+ */
+void PeriphCommonClock_Config(void) {
+	RCC_PeriphCLKInitTypeDef PeriphClkInitStruct = { 0 };
+
+	/** Initializes the peripherals clock
+	 */
+	PeriphClkInitStruct.PeriphClockSelection = RCC_PERIPHCLK_TIM;
+	PeriphClkInitStruct.TIMPresSelection = RCC_TIMPRES_DIV1;
+	if (HAL_RCCEx_PeriphCLKConfig(&PeriphClkInitStruct) != HAL_OK) {
+		Error_Handler();
+	}
 }
 
 /* USER CODE BEGIN 4 */
