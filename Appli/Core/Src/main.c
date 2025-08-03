@@ -144,6 +144,8 @@ int main(void) {
 			g_ux_device_cdc_acm_rx_len = 0;
 		}
 
+		// TODO...添加LED运行指示函数
+
 //		HAL_GPIO_TogglePin(GPIOE, GPIO_PIN_10);
 //		HAL_Delay(500);
 	}
