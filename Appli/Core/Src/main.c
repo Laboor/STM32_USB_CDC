@@ -80,6 +80,8 @@ static void MPU_Config(void);
 int main(void) {
 
 	/* USER CODE BEGIN 1 */
+	static const ULONG TARGET_LENGTH = 10 * 1024 * 1024;
+	static ULONG total_rx_bytes = 0;
 
 	/* USER CODE END 1 */
 
@@ -128,6 +130,8 @@ int main(void) {
 
 	HAL_TIM_Base_Start_IT(&htim6); // 开启计数
 
+	LOG_INFO("SystemCoreClock: %d\n", SystemCoreClock);
+	LOG_INFO("START!\n");
 	/* USER CODE END 2 */
 
 	/* Infinite loop */
@@ -137,9 +141,16 @@ int main(void) {
 
 		/* USER CODE BEGIN 3 */
 		if (g_ux_device_cdc_acm_rx_len != 0) {
-			ux_device_cdc_acm_transmit(g_ux_device_cdc_acm_rx_buffer, g_ux_device_cdc_acm_rx_len);
+//			ux_device_cdc_acm_transmit(g_ux_device_cdc_acm_rx_buffer, g_ux_device_cdc_acm_rx_len);
+			total_rx_bytes += g_ux_device_cdc_acm_rx_len;
 			g_ux_device_cdc_acm_rx_buffer = NULL;
 			g_ux_device_cdc_acm_rx_len = 0;
+
+			if (total_rx_bytes >= TARGET_LENGTH) {
+				static uint8_t done_msg[] = "DONE";
+				ux_device_cdc_acm_transmit(done_msg, sizeof(done_msg) - 1);
+				LOG_INFO("DONE!");
+			}
 		}
 
 		led_blink_500ms(GPIOE, GPIO_PIN_10);
