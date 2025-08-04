@@ -205,3 +205,17 @@ uint32_t cycles_to_us(uint32_t cycles) {
 	return (uint32_t) ((uint64_t) cycles * 1000000ULL / SystemCoreClock);
 }
 
+// 非阻塞LED闪烁函数，需在主循环中持续调用
+void led_blink_500ms(GPIO_TypeDef* GPIOx, uint16_t GPIO_Pin)
+{
+    static uint32_t last_time = 0;
+
+    uint32_t now = HAL_GetTick();
+
+    if (now - last_time >= 500)
+    {
+        last_time = now;
+        HAL_GPIO_TogglePin(GPIOx, GPIO_Pin);
+    }
+}
+

@@ -30,6 +30,7 @@ void sys_delay_us(uint32_t us); /* 微秒级延时 */
 void DWT_Init(void);
 uint32_t dwt_get_cycles(void);
 uint32_t cycles_to_us(uint32_t cycles);
+void led_blink_500ms(GPIO_TypeDef* GPIOx, uint16_t GPIO_Pin);
 
 /* 测量执行时间宏 */
 #define GET_EXEC_TIME_US(code_block, elapsed_us)           \

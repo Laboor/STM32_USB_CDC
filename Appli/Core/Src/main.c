@@ -137,17 +137,16 @@ int main(void) {
 		/* USER CODE END WHILE */
 
 		/* USER CODE BEGIN 3 */
-
 		if (g_ux_device_cdc_acm_rx_len != 0) {
 			ux_device_cdc_acm_transmit(g_ux_device_cdc_acm_rx_buffer, g_ux_device_cdc_acm_rx_len);
 			g_ux_device_cdc_acm_rx_buffer = NULL;
 			g_ux_device_cdc_acm_rx_len = 0;
 		}
 
-		// TODO...添加LED运行指示函数
-
-//		HAL_GPIO_TogglePin(GPIOE, GPIO_PIN_10);
-//		HAL_Delay(500);
+//		uint32_t time_us;
+//		GET_EXEC_TIME_US(LOG_INFO("hello world\n"), time_us);
+//		LOG_INFO("耗时：%dus", time_us);
+		led_blink_500ms(GPIOE, GPIO_PIN_10);
 	}
 	/* USER CODE END 3 */
 }
