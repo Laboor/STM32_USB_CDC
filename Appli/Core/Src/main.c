@@ -32,7 +32,6 @@
 #include "app_usbx_device.h"
 #include "ux_device_cdc_acm.h"
 #include "log.h"
-#include "log_uart.h"
 #include <string.h>
 #include "SYS/sys.h"
 #ifdef DEBUG
@@ -117,11 +116,11 @@ int main(void) {
 	MX_USART1_UART_Init();
 	MX_TIM6_Init();
 	SystemIsolation_Config();
-	/* USER CODE BEGIN 2 */
 
+	/* USER CODE BEGIN 2 */
 	if (app_usbx_device_init() != 0) {
 		while (1) {
-			LOG_INFO("USB Device Init Failed!");
+			LOG_ERR("USB Device Init Failed!");
 			HAL_GPIO_TogglePin(GPIOG, GPIO_PIN_10);
 			HAL_Delay(500);
 		}
@@ -143,9 +142,6 @@ int main(void) {
 			g_ux_device_cdc_acm_rx_len = 0;
 		}
 
-//		uint32_t time_us;
-//		GET_EXEC_TIME_US(LOG_INFO("hello world\n"), time_us);
-//		LOG_INFO("耗时：%dus", time_us);
 		led_blink_500ms(GPIOE, GPIO_PIN_10);
 	}
 	/* USER CODE END 3 */

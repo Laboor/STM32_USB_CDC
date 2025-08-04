@@ -22,6 +22,7 @@
 #include "ux_dcd_stm32.h"
 #include "ux_device_class_cdc_acm.h"
 #include <stdarg.h>
+#include "log.h"
 
 static UX_SLAVE_CLASS_CDC_ACM *g_cdc_acm = NULL;
 static uint8_t g_ux_device_cdc_acm_write_buffer[USBX_DEVICE_CDC_ACM_WRITE_BUFFER_SIZE];
@@ -56,13 +57,20 @@ VOID ux_device_cdc_acm_instance_deactivate(VOID *cdc_acm)
 
 VOID ux_device_cdc_acm_parameter_change(VOID *cdc_acm)
 {
+//	LOG_INFO("dtr_state: %d", ((UX_SLAVE_CLASS_CDC_ACM *)cdc_acm)->ux_slave_class_cdc_acm_data_dtr_state);
     UX_SLAVE_CLASS_CDC_ACM_LINE_CODING_PARAMETER line_coding = {0};
+    UX_SLAVE_CLASS_CDC_ACM_LINE_STATE_PARAMETER	line_state = {0};
 
     line_coding.ux_slave_class_cdc_acm_parameter_baudrate = ((UX_SLAVE_CLASS_CDC_ACM *)cdc_acm)->ux_slave_class_cdc_acm_baudrate;
     line_coding.ux_slave_class_cdc_acm_parameter_stop_bit = ((UX_SLAVE_CLASS_CDC_ACM *)cdc_acm)->ux_slave_class_cdc_acm_stop_bit;
     line_coding.ux_slave_class_cdc_acm_parameter_parity = ((UX_SLAVE_CLASS_CDC_ACM *)cdc_acm)->ux_slave_class_cdc_acm_parity;
     line_coding.ux_slave_class_cdc_acm_parameter_data_bit = ((UX_SLAVE_CLASS_CDC_ACM *)cdc_acm)->ux_slave_class_cdc_acm_data_bit;
+
+    line_state.ux_slave_class_cdc_acm_parameter_dtr = ((UX_SLAVE_CLASS_CDC_ACM *)cdc_acm)->ux_slave_class_cdc_acm_data_dtr_state;
+    line_state.ux_slave_class_cdc_acm_parameter_rts = ((UX_SLAVE_CLASS_CDC_ACM *)cdc_acm)->ux_slave_class_cdc_acm_data_rts_state;
+
     ux_device_class_cdc_acm_ioctl((UX_SLAVE_CLASS_CDC_ACM *)cdc_acm, UX_SLAVE_CLASS_CDC_ACM_IOCTL_SET_LINE_CODING, (VOID *)&line_coding);
+    ux_device_class_cdc_acm_ioctl((UX_SLAVE_CLASS_CDC_ACM *)cdc_acm, UX_SLAVE_CLASS_CDC_ACM_IOCTL_SET_LINE_STATE, (VOID *)&line_state);
 }
 
 void ux_device_cdc_acm_transmit(uint8_t *data, uint32_t len)
