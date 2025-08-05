@@ -118,7 +118,6 @@ int main(void) {
 	MX_USART1_UART_Init();
 	MX_TIM6_Init();
 	SystemIsolation_Config();
-
 	/* USER CODE BEGIN 2 */
 	if (app_usbx_device_init() != 0) {
 		while (1) {
